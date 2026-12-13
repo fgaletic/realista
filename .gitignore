@@ -1,0 +1,8 @@
+node_modules/
+desing/
+.idea
+.env
+package-lock.json
+docker-compose.yaml
+coverage
+frontend/src/pages/realEstates/realEstateForm/pre-fill.md

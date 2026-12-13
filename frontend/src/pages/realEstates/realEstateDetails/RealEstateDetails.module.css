@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;300&display=swap");
+
+
+.carousel_container {
+    width: 1140px;
+    height: 510px;
+    margin: auto;
+    margin-top: 30px;
+}
+
+.container {
+    display: flex;
+    margin-top: 50px;
+    width: 1300px;
+    height: 606px;
+    flex-wrap: wrap;
+}
+.container1{
+    width: 70%;
+    height: 400px;
+}
+
+.container2{
+    width: 30%;
+    height: 620px;
+}
+
+.title{
+    margin-left: 30px;
+    margin-right: 30px;
+    height: 82px;
+}
+.title p{
+font-size: 20px;
+font-weight: 600;
+}
+
+.title h1{
+    font-size: 35px;
+    margin-top:25px;
+
+}
+
+.caracteristicas h2{
+    font-size: 30px;
+    margin-bottom: 33px;
+    margin-top: 27px;
+}
+
+
+.contact_button {
+    border-radius: 16px;
+    background-color: #eeefa7;
+    transition: ease 0.3s all;
+    width: 260px;
+    height: 65px;
+    border: none;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.contact_button:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.container_text {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.columnContainer {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: start;
+    margin-top: 45px;
+}
+
+.columnlist{
+    display: flex;
+}
+
+.buttonread{
+    border:none;
+    margin-top: 30px;
+    border-radius: 16px;
+    width: 100px;
+    height: 40px;
+    font-family: "Poppins", sans-serif;
+    background-color: #eeefa7
+}
+
+.buttonread:hover{
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+
+.leftColumn {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.rightColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.caracteristicas {
+    display: flex;
+    flex-direction: column;
+}
+
+
+h4 {
+    margin: 0;
+    font-size: 45px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+p {
+    margin: 0;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.justify_center {
+    justify-content: center;
+}
+
+.gap {
+    gap: 88px;
+}
+
+.flex {
+    display: flex;
+    flex-direction: row;
+}
+
+.flex_column {
+    flex-direction: column;
+}
+
+
+.containerdata{
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+
+    height: 606px;
+    flex-wrap: wrap;
+}
+
+
+.nodata{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 1300px;
+    height: 400px;
+}
+
+.nodata h2{
+    font-size: 2rem;
+
+}
+
+.nodata p{
+    font-size: 20px;
+}
+
+.nodata span {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.iconError img{
+height: 40px;
+}

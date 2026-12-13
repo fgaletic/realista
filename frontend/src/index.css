@@ -1,0 +1,28 @@
+#root {
+  font-family: Poppins, Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-content: flex-end;
+  justify-content: center;
+  flex-direction: column;
+  max-width: 1920px;
+  
+  display: flex;
+  align-content: flex-end;
+  justify-content: center;
+  flex-direction: column;
+  max-width: 1920px;
+}
+
+body {
+  box-sizing: border-box;
+  height: 100vh;
+  box-sizing: border-box;
+}
