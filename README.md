@@ -131,6 +131,107 @@ Desde carpeta idealista: cd backend
 6. Abre tu navegador web y navega a `http://localhost:3000` para ver la aplicación.
 
 
+# Local demo setup
+
+## Installation
+
+Clone the current repository and install dependencies from the project root:
+
+```bash
+git clone https://github.com/fgaletic/realista.git
+cd realista
+npm install
+```
+
+## Local database
+
+For local development, MongoDB Memory Server can be used without installing MongoDB or creating an external account.
+
+Run the following command from the project root in a dedicated terminal:
+
+```bash
+node -e "const { MongoMemoryServer } = require('mongodb-memory-server'); MongoMemoryServer.create({ instance: { port: 27017, dbName: 'realista' } }).then(mongo => console.log(mongo.getUri())).catch(console.error)"
+```
+
+Keep this terminal running. The database is temporary and its data is lost when the server stops.
+
+## Backend configuration
+
+Set the following environment variables in PowerShell:
+
+```powershell
+$env:MONGO_URL = "mongodb://127.0.0.1:27017/realista"
+$env:JWT_SECRET = "realista-local-demo-secret"
+$env:PORT = "3001"
+```
+
+The JWT secret above is for local development only.
+
+## Seed demo data
+
+From the project root, run:
+
+```bash
+npm run seed --workspace=backend
+```
+
+The seed creates:
+
+- One demo user.
+- 20 fictional property listings in Barcelona.
+- Properties for sale and rent.
+- Illustrative addresses and geographic coordinates.
+- Property photographs stored locally.
+
+The seed can be executed repeatedly without duplicating the demo properties. Existing listings are updated using their unique seed identifiers.
+
+## Start the application
+
+Start the backend from the terminal where the backend environment variables are configured:
+
+```bash
+npm run dev --workspace=backend
+```
+
+Create a frontend/.env file containing:
+
+```env
+REACT_APP_BACKEND_URL=http://localhost:3001
+WS_URL=http://localhost:3001
+```
+
+Start the frontend in a separate terminal:
+
+```bash
+npm run dev --workspace=frontend
+```
+
+Open http://localhost:3000 in your browser.
+
+## Demo account
+
+- Email: demo@realista.example
+- Password: Demo1234
+
+The login form is prefilled with these public demo credentials.
+
+## Demo images and licensing
+
+All property listings are fictional. Images and addresses are illustrative and do not represent actual property offers.
+
+Image credits and license information are available in:
+
+[Demo image attributions](frontend/public/demo/ATTRIBUTIONS.md)
+
+## Known limitations
+
+- Local in-memory database data is not persistent.
+- Demo addresses and coordinates may not match exactly.
+- Location searches are currently case-sensitive.
+- Map functionality requires further work.
+- Running without Mailgun credentials requires the optional Mailgun service change (PR #1).
+
+
 # Authors
 
 - Carla León [https://github.com/clmirabent]
