@@ -13,8 +13,10 @@ export default defineConfig(({command, mode}) => {
     define: {
       'process.env.GOOGLE_APIKEY': JSON.stringify(env.GOOGLE_APIKEY),
       'process.env.REACT_APP_BACKEND_URL': JSON.stringify(env.REACT_APP_BACKEND_URL),
-      'process.env.WS_URL': JSON.stringify(env.WS_URL)
+      'process.env.WS_URL': JSON.stringify(env.WS_URL),
+      'process.env.REACT_APP_CLOUDINARY_CLOUD_NAME': JSON.stringify(env.REACT_APP_CLOUDINARY_CLOUD_NAME),
+      'process.env.REACT_APP_CLOUDINARY_UPLOAD_PRESET': JSON.stringify(env.REACT_APP_CLOUDINARY_UPLOAD_PRESET)
     }
   }
-  
+
 })

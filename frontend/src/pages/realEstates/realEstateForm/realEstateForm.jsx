@@ -75,7 +75,8 @@ const RealEstateForm = () => {
       setIsSuccessful("Success");
     
     } catch (error) {
-      setIsSuccessful("Unseccess");
+    console.error("Error publishing real estate:", error);
+    setIsSuccessful("Unsuccess");
     }
   }
 
