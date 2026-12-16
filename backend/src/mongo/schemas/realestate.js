@@ -2,6 +2,11 @@ const { model, Schema } = require('mongoose');
 
 
 const realEstateSchema = new Schema({
+    seedId: { //Unique identifier for demo propierties
+    type: String,
+    unique: true,
+    sparse: true
+},
     realEstateType: { type: String, required: true },
     realEstateSubtype: { type: String, required: true },
     datestamp: { type: Date, default: Date.now },

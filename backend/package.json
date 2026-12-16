@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
-    "email:start": "email dev"
+    "email:start": "email dev",
+    "seed": "node src/mongo/seed.js"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

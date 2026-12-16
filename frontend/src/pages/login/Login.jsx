@@ -12,7 +12,12 @@ import login_foto from "../../assets/login_foto.jpg"
 
 
 const LoginForm = () =>{
-    const {register, handleSubmit,setError,reset,formState:{errors}}= useForm();
+    const {register, handleSubmit,setError,reset,formState:{errors}} = useForm({
+    defaultValues: {
+        email: "demo@realista.example",
+        password: "Demo1234"
+    }
+});
     const {user,onLogin} = useContext(UserContext);
 
 return (
@@ -23,8 +28,16 @@ return (
             <img className={styles.img} src={login_foto} alt="login imagen"/>
         </div>
 
+
         <div className={styles.form_container}>
             <form onSubmit={handleSubmit(onLogin)}>
+                    <div style={{ marginBottom: "20px", textAlign: "center" }}>
+    <strong>¡Prueba Realista!</strong>
+    <p>
+        Para acceder a la demo, pulsa Iniciar sesión
+        sin modificar las credenciales.
+    </p>
+</div>
                 <div className={styles.input}>
                     <label>Email</label>
                     <input {...register("email",{required:"El email es requerido"})} />
