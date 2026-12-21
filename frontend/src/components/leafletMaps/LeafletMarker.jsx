@@ -60,7 +60,7 @@ function LeafletMarker({ realestate }) {
                     </h3>
                 </a>
 
-                <h3>{realestate.price?.toLocaleString("es-ES")} €</h3>
+                <h3>{realestate.price?.toLocaleString("es-ES")} â‚¬</h3>
 
                 <div style={{
                     display: "flex",
@@ -71,11 +71,11 @@ function LeafletMarker({ realestate }) {
                     <img src={imageRooms} width="24" alt="Habitaciones" />
                     <span>{realestate.rooms} hab.</span>
 
-                    <img src={imageBathrooms} width="24" alt="Baños" />
-                    <span>{realestate.bathrooms} baños</span>
+                    <img src={imageBathrooms} width="24" alt="BaÃ±os" />
+                    <span>{realestate.bathrooms} baÃ±os</span>
 
                     <img src={imageM2} width="24" alt="Superficie" />
-                    <span>{realestate.metersBuilt} m²</span>
+                    <span>{realestate.metersBuilt} mÂ²</span>
                 </div>
 
                 <p>{realestate.shortDescription}</p>
