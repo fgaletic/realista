@@ -54,10 +54,11 @@ function LeafletMarker({ realestate }) {
                             }}
                         />
                     )}
+
                     <h3>
-                        {realestate.roadName}, {realestate.roadNumber}
-                        {" ("}{realestate.location}{")"}
+                        {realestate.publicAddress || realestate.location}
                     </h3>
+
                 </a>
 
                 <h3>{realestate.price?.toLocaleString("es-ES")} €</h3>
@@ -80,6 +81,11 @@ function LeafletMarker({ realestate }) {
 
                 <p>{realestate.shortDescription}</p>
                 <strong>{realestate.state?.replace("-", " ")}</strong>
+
+                <p style={{ fontSize: "12px", color: "#666" }}>
+                    La ubicación mostrada en el mapa es aproximada.
+                </p>
+
             </Popup>
         </Marker>
     );

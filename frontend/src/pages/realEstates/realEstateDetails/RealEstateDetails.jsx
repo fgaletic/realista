@@ -69,9 +69,7 @@ const RealEstateDetails = () => {
             </div>
         );
     
-    
-    const descripcion = data.description.split("\n");
-    // console.log("descripcion:", descripcion);
+    const descripcion = (data.description ?? "").split("\n");
 
     const handleUpdate = () => {
         navigate(`/realestates/update/${data._id}`);
@@ -96,7 +94,7 @@ const RealEstateDetails = () => {
                     <div style={{ height: "100%" }}>
                         <div className={styles.title}>
                             <p>
-                                {data?.roadName}, {data?.location}
+                                {data?.publicAddress || data?.location}
                             </p>
                             <h1>{data?.shortDescription}</h1>
                         </div>
@@ -167,6 +165,15 @@ const RealEstateDetails = () => {
                                 borderRadius: "20px"
                             }}
                         />
+
+                        {data.publicLocationApproximate === true && (
+
+                            <p style={{ fontSize: "12px", textAlign: "center", marginTop: "8px" }}>
+                                La ubicación mostrada en el mapa es aproximada.
+                            </p>
+
+                        )}
+
                     </div>
                 </div>
             </div>

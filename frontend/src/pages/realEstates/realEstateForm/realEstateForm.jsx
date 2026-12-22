@@ -36,8 +36,6 @@ const RealEstateForm = () => {
         setValue("urbanization", fetchedRealEstate.urbanization);
         setValue("district", fetchedRealEstate.district);
         setValue("state", fetchedRealEstate.state);
-        setValue("address", fetchedRealEstate.address);
-        setValue("publicAddress", fetchedRealEstate.publicAddress);
         setValue("metersBuilt", fetchedRealEstate.metersBuilt);
         setValue("usefulMeter", fetchedRealEstate.usefulMeter);
         setValue("rooms", fetchedRealEstate.rooms);
@@ -46,11 +44,7 @@ const RealEstateForm = () => {
         setValue("price", fetchedRealEstate.price);
         setValue("realtor", fetchedRealEstate.realtor);
         setValue("images", fetchedRealEstate.images);
-        setValue("realposition", fetchedRealEstate.realposition);
-        setValue("publicposition", fetchedRealEstate.publicposition);
         setValue("user", fetchedRealEstate.user);
-        setValue("mapLocation", fetchedRealEstate.mapLocation);
-        setValue("publicMapLocation", fetchedRealEstate.publicMapLocation);
 
         setFiles(fetchedRealEstate.images);
         setIsSuccessful("Load");
@@ -59,25 +53,25 @@ const RealEstateForm = () => {
     fetchRealEstate();
   }, [id], isSuccessful);
   
-  const onSubmit = async (data) => {
-    try {
-      const images = await ClaudinaryApi.uploadFiles(files);
-       
-      const address = `${data.location || ''}, ${data.roadName || ''}, ${data.roadNumber || ''}, ${data.floor || ''}, ${data.door || ''}, ${data.urbanization || ''}, ${data.district || ''}}`;
-      const publicAddress = `${data.location}, ${data.urbanization || ''}, ${data.district || ''}`;
-      const user = context.user._id;
 
-      if (id) {
-        await UpdateRealEstate(id, { ...data, user, images, address, publicAddress });
-      } else {
-        await CreateRealEstate({ ...data, user, images, address, publicAddress });
-      }
-      setIsSuccessful("Success");
-    
-    } catch (error) {
-      setIsSuccessful("Unseccess");
+    const onSubmit = async (data) => {
+        try {
+            const images = await ClaudinaryApi.uploadFiles(files);
+            const user = context.user._id;
+
+            if (id) {
+                await UpdateRealEstate(id, { ...data, user, images });
+            } else {
+                await CreateRealEstate({ ...data, user, images });
+            }
+
+            setIsSuccessful("Success");
+
+        } catch (error) {
+            setIsSuccessful("Unseccess");
+        }
     }
-  }
+
 
   if (isSuccessful === "Success") {
     return (
@@ -215,12 +209,12 @@ const RealEstateForm = () => {
                   <div style={{width: "33%"}}>
                     <label htmlFor="price" className={styles.label}>Precio*</label>
                     <input {...register("price", { required: true, pattern: /^[1-9][0-9]*$/ })} className={styles.input} />
-                    {errors.price && errors.price.type === "pattern" && <p className={styles.error}>El campo es obligatorio y debe ser un número mayor a 0</p>}
+                    {errors.price && <p className={styles.error}>Este campo es obligatorio y debe ser un número mayor a 0</p>}
                   </div>
                   <div style={{width: "33%"}}>
                     <label htmlFor="metersBuilt" className={styles.label}>Metros construidos (m²)*</label>
-                    <input {...register("metersBuilt", { pattern: /^[1-9][0-9]*$/ })} className={styles.input} />
-                    {errors.metersBuilt && errors.metersBuilt.type === "pattern" && <p className={styles.error}>El valor debe ser un número mayor a 0</p>}
+                    <input {...register("metersBuilt", { required: true, pattern: /^[1-9][0-9]*$/ })} className={styles.input} />
+                    {errors.metersBuilt && <p className={styles.error}>Este campo es obligatorio y debe ser un número mayor a 0</p>}
                   </div>
                   <div style={{width: "33%"}}>
                     <label htmlFor="usefulMeter" className={styles.label}>Metros útiles (m²)</label>

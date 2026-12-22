@@ -29,8 +29,6 @@
   "dependencies": {
     "@cloudinary/react": "^1.12.0",
     "@cloudinary/url-gen": "^1.16.1",
-    "@googlemaps/js-api-loader": "^1.16.2",
-    "@googlemaps/react-wrapper": "^1.1.35",
     "bcrypt": "^5.1.1",
     "cors": "^2.8.5",
     "cross-env": "^7.0.3",

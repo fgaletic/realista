@@ -1,6 +1,7 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const RealEstate = require('../mongo/schemas/realestate');
-const { geocodeRealEstate } = require('../service/geocoding-service');
+const { geocodeRealEstate, buildAddresses } = require('../service/geocoding-service');
 
 
 const formatQuery = (queryParams) => {
@@ -68,6 +69,73 @@ const getByUserId = async (req, res) => {
 
 };
 
+
+const validatePropertyData = (data) => {
+    const requiredTextFields = [
+        "realEstateType",
+        "realEstateSubtype",
+        "operation",
+        "shortDescription",
+        "location"
+    ];
+
+    for (const field of requiredTextFields) {
+        if (typeof data[field] !== "string" ||
+            data[field].trim() === "") {
+            return `${field} is required`;
+        }
+    }
+
+    const requiredNumberFields = [
+        "metersBuilt",
+        "price"
+    ];
+
+    for (const field of requiredNumberFields) {
+        const value = data[field];
+
+        if (
+            (typeof value !== "number" &&
+                typeof value !== "string") ||
+            String(value).trim() === "" ||
+            !Number.isFinite(Number(value)) ||
+            Number(value) <= 0
+        ) {
+            return `${field} must be a positive number`;
+        }
+    }
+
+    const optionalAddressFields = [
+        "roadName",
+        "roadNumber",
+        "block",
+        "portal",
+        "floor",
+        "door",
+        "urbanization",
+        "district"
+    ];
+
+    for (const field of optionalAddressFields) {
+        const value = data[field];
+
+        if (
+            value !== undefined &&
+            value !== null &&
+            typeof value !== "string"
+        ) {
+            return `${field} must be a string`;
+        }
+    }
+
+    if (!mongoose.isObjectIdOrHexString(data.user)) {
+        return "A valid user ID is required";
+    }
+
+    return null;
+};
+
+
 const create = async (req, res) => {
     try {
         if (process.env.GEOCODING_ENABLED !== "true") {
@@ -76,7 +144,23 @@ const create = async (req, res) => {
             });
         }
 
-        const newRealEstateData = req.body;
+
+        const { address, publicAddress } = buildAddresses(req.body);
+
+        const newRealEstateData = {
+            ...req.body,
+            address,
+            publicAddress
+        };
+
+
+        const validationError = validatePropertyData(newRealEstateData);
+
+        if (validationError) {
+            return res.status(400).json({
+                message: validationError
+            });
+        }
 
         const locationData = await geocodeRealEstate(
             newRealEstateData
@@ -111,14 +195,28 @@ const update = async (req, res) => {
 
         const updateData = { ...req.body };
 
+        const hasInvalidFields = Object.keys(updateData).some(
+            field => field.startsWith("$") || field.includes(".")
+        );
+
+        if (hasInvalidFields) {
+            return res.status(400).json({
+                message: "Invalid update fields"
+            });
+        }
+
+
         delete updateData.realposition;
         delete updateData.publicposition;
         delete updateData.mapLocation;
         delete updateData.publicMapLocation;
+        delete updateData.address;
+        delete updateData.publicAddress;
+        delete updateData.realLocationApproximate;
+        delete updateData.publicLocationApproximate;
+
 
         const locationFields = [
-            "address",
-            "publicAddress",
             "location",
             "roadName",
             "roadNumber",
@@ -126,10 +224,50 @@ const update = async (req, res) => {
             "district"
         ];
 
+        const privateAddressFields = [
+            "block",
+            "portal",
+            "floor",
+            "door"
+        ];
+
         const locationChanged = locationFields.some(field =>
             Object.prototype.hasOwnProperty.call(updateData, field) &&
             updateData[field] !== existingRealEstate[field]
         );
+
+        const privateAddressChanged = privateAddressFields.some(field =>
+            Object.prototype.hasOwnProperty.call(updateData, field) &&
+            updateData[field] !== existingRealEstate[field]
+        );
+
+        const addressChanged = locationChanged || privateAddressChanged;
+
+
+
+        const mergedData = {
+            ...existingRealEstate.toObject(),
+            ...updateData
+        };
+
+
+        const validationError = validatePropertyData(mergedData);
+
+        if (validationError) {
+            return res.status(400).json({
+                message: validationError
+            });
+        }
+
+
+        if (addressChanged) {
+            const { address, publicAddress } = buildAddresses(mergedData);
+
+            Object.assign(updateData, {
+                address,
+                publicAddress
+            });
+        }
 
         if (locationChanged) {
             if (process.env.GEOCODING_ENABLED !== "true") {
@@ -138,15 +276,11 @@ const update = async (req, res) => {
                 });
             }
 
-            const mergedData = {
-                ...existingRealEstate.toObject(),
-                ...updateData
-            };
-
             const locationData = await geocodeRealEstate(mergedData);
 
             Object.assign(updateData, locationData);
         }
+
 
         const response = await RealEstate.findByIdAndUpdate(
             req.params.id,
