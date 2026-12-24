@@ -1,139 +1,291 @@
 # Realista
 
-Realista es una  aplicación web exclusiva para particulares y sin anuncios tradicionales de los portales inmobiliarios. En nuestro sitio  priman los precios realistas y la transparencia del mercado. 
+Realista is a real estate web application that connects property owners
+directly with potential buyers and tenants.
 
-Los usuarios pueden publicar y buscar inmuebles, contactar directamente con el propietario a través de nuestro chat, sin intermediarios. Explorar propiedades por ubicación, visualizarlas en el mapa y sumergirse en sus detalles con fotos y descripciones detalladas. 
+Users can search for properties, explore listings on a map, publish
+advertisements with photos, save favourites and communicate through
+real-time chat.
 
+Originally developed as a final project at Nuclio Digital School,
+this repository continues the project with a focus on security,
+maintainability, performance and a publicly accessible demo.
 
- # User Interface 
+## Live Demo
 
-**_Home Page:_** Esta página permite al usuario hacer una búsqueda, loguearse y registrarse en la aplicación.      
+Public deployment: pending (ALL-117).
 
-<img width="585" alt="Screenshot 2024-02-27 at 8 45 56 PM" src="https://github.com/nds-fsd/idealista/assets/70909932/6716b6f7-148e-489c-b329-16688083b779">
+The following demo account is intended exclusively for demonstration
+and testing purposes:
 
-**_Login:_** El usuario se puede loguear para comenzar a guardar sus inmuebles favoritos, conversar con un propietario y/o publicar sus anuncios. Si el usuario no tiene una cuenta en Realista, puede crearse una cuenta desde el botón que se encuentra aquí.
+- Email: `demo@realista.example`
+- Password: `Demo1234`
 
-<img width="585" alt="Screenshot 2024-02-27 at 8 46 43 PM" src="https://github.com/nds-fsd/idealista/assets/70909932/26379e23-0078-4365-b548-442b6ae43ae3">
+Do not use personal information or real credentials in the demo.
 
-**_Registro:_** El usuario puede crear una cuenta llenando los campos requeridos, si el usuario no acepta las políticas de privacidad, no podrá crearse una cuenta, las cuales puede acceder directamente desde el link. 
+## Features
 
-<img width="585" alt="Screenshot 2024-02-27 at 8 50 13 PM" src="https://github.com/nds-fsd/idealista/assets/70909932/8a46f5b7-d33e-4b29-99dc-11b6e5b0b496">
+- Property search and filtering.
+- Property listings and detail pages.
+- User registration and authentication.
+- Property publishing with images.
+- Favourites and personal listings.
+- Real-time chat with Socket.IO.
+- Interactive maps with Leaflet and OpenStreetMap.
+- Address geocoding with Nominatim.
 
-**_Publicar Anuncios:_** Una vez el usuario esté logueado, puede publicar anuncios con descripción específica e incluir fotos del inmueble, igualmente podrá consultar sus anuncios publicados en la página "Mis Anuncios".
+## Screenshots
 
-<img width="585" alt="Screenshot 2024-02-27 at 9 42 39 PM" src="https://github.com/nds-fsd/idealista/assets/70909932/8e6e1f0e-73bc-4f07-932b-7081965ba078">
+The following screenshots show the original 2024 application.
+Updated screenshots will be added after the demo improvements
+have been integrated and deployed.
 
-**_Anuncios Publicados:_** Se visualizan todos los anuncios publicados y el usuario puede hacer su búsqueda mediante los filtros. 
+### Home page
 
-<img width="585" alt="Screenshot 2024-02-28 at 7 01 33 PM" src="https://github.com/nds-fsd/idealista/assets/70909932/3c5fd82d-244c-43ec-95dc-2b5c046f9f33">
+![Realista home page](https://github.com/nds-fsd/idealista/assets/70909932/6716b6f7-148e-489c-b329-16688083b779)
 
-**_Mis Anuncios:_** El usuario puede ver los anuncios que ha publicado.
+### Login
 
-<img width="585" alt="Screenshot 2024-02-28 at 7 03 58 PM" src="https://github.com/nds-fsd/idealista/assets/70909932/845043ac-bf64-4d74-96fc-554da29741ba">
+![Realista login](https://github.com/nds-fsd/idealista/assets/70909932/26379e23-0078-4365-b548-442b6ae43ae3)
 
+### Property listings
 
-# Demo 
-Puedes hacer un pequeño tour por la aplicación y visitar nuestro video de demostración en nuestro canal de Youtube
+![Realista property listings](https://github.com/nds-fsd/idealista/assets/70909932/3c5fd82d-244c-43ec-95dc-2b5c046f9f33)
 
-https://youtu.be/ZoCQC8MAHoA
+[Watch the original demonstration video](https://youtu.be/ZoCQC8MAHoA).
 
+## Technology Stack
 
-# Roadmap
-- Dibujar la zona de búsqueda
-- Zona de propietario
-- Gestion de contratos
-- Simulador de hipotecas
-- Simulador de tasación
-- Analítica
-- Responsive
-- Portal vacacional
-- Integración con el catastro y otras integraciones
-- Internacionalización
-
-
-# Librerías y tecnologías utilizadas
-
-**Cliente:** 
+### Frontend
 
 - React
-- React hook forms
-- React router dom
-- JWT decode
-- Cloudinary React 
-- Claudinary url-gen
-- Socket.io Client 
-- React micro-animations library
-- React icons
-- Mui
-- @googlemaps/js-api-loader 
-- @googlemaps/react-wrapper"
-- Bcrypt
+- Vite
+- React Router
+- React Hook Form
+- Axios
+- Leaflet and OpenStreetMap
+- Cloudinary
+- Socket.IO Client
 
-**Servidor:** 
+### Backend
 
-- Node
+- Node.js
 - Express
-- Socket.io
-- Mongoose
-- Mailgun
+- MongoDB and Mongoose
+- JSON Web Tokens (JWT)
 - Bcrypt
-- JsonWebToken
+- Socket.IO
+- Nominatim
+- Mailgun (optional)
 
+### Development Tools
 
- # Diagrama de entidades
-![Realista-DataModel](https://github.com/nds-fsd/idealista/assets/146576217/57cea54e-6a4f-4edb-bc03-dfb33f0eb314)
+- npm workspaces
+- Turborepo
+- Git and GitHub
+- Docker
+- Node.js test runner
 
+## Local Development
 
+These instructions target the integrated demo after the
+ALL-111 to ALL-116 changes have been merged.
 
-# Pasos para utilizar el proyecto
+### Prerequisites
 
-### Requisitos previos
+- Git
+- Node.js 22
+- npm
+- A local MongoDB instance or an authorised MongoDB Atlas database
 
-Para ejecutar Realista en tu máquina local, debes tener instalado lo siguiente:
-- Node.Js
-- MongoDB (si quieres utilizar una base de datos local)
+### 1. Clone the repository
 
-### Configuración 
+```bash
+git clone https://github.com/fgaletic/realista.git
+cd realista
+```
 
-1. Clona el poyecto: 
+### 2. Install dependencies
 
-   ```git clone https://github.com/nds-fsd/idealista.git```
+```bash
+npm ci
+```
 
-2. Navega a Frontend y Backend del proyecto e instala las dependencias:
+Once the dependency optimisation changes (ALL-115) have been merged,
+the committed `package-lock.json` provides reproducible installations.
 
-Desde carpeta idealista: cd frontend
+If working on an earlier revision without a lock file, use
+`npm install` instead.
 
-```npm install```
+### 3. Configure environment variables
 
-Desde carpeta idealista: cd backend
+Create a local `.env` file using `.env.example` as a template.
 
-```npm install```
+On Windows PowerShell, for a fresh installation:
 
-3. Configura las siguientes variables en el fichero .env
+```powershell
+Copy-Item .env.example .env
+```
 
-`MONGO_URL`
-`GOOGLE_APIKEY`
-`JWT_SECRET`
-`JWT_EXPIRES_IN`
-`REACT_APP_BACKEND_URL`
-`MAILGUN_API_KEY`
-`MAILGUN_DOMAIN`
+Do not overwrite an existing environment file.
 
+Generate a private JWT secret locally:
 
-4. En la terminal inicia el proyecto de la siquiente manera:
-`npm run dev`
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
-5. Si quieres iniciar el frontend y el backend por separado puedes hacerlo de la siguiente manera:
+Set the generated value in `JWT_SECRET` without sharing or committing it.
 
- **Frontend:**  `npm run start:frontend`
- **Backend:**  `npm run start:backend`
+Separate templates are also available:
 
-6. Abre tu navegador web y navega a `http://localhost:3000` para ver la aplicación.
+- `backend/.env.example`
+- `frontend/.env.example`
 
+### 4. Seed the demo database
 
-# Authors
+Ensure MongoDB is running and `MONGO_URL` points to a dedicated
+demo database. Stop the application before running the seed.
 
-- Carla León [https://github.com/clmirabent]
-- Filip Galetic [https://github.com/fgaletic]
-- Harold Pozo [https://github.com/haroldtpozo]
-- Xavi López  [ https://github.com/xlopezmin]
+```bash
+npx dotenv -e .env -- npm run seed --workspace=backend
+```
+
+This creates the demo user and 20 Barcelona property listings
+in a fresh demo database.
+
+Existing seed-managed listings are updated instead of deliberately
+creating duplicates. Do not execute the seed against a production
+database or a live application.
+
+### 5. Start the application
+
+From the repository root:
+
+```bash
+npm run dev
+```
+
+Alternatively, start each workspace in a separate terminal:
+
+Backend:
+
+```bash
+npx dotenv -e .env -- npm run dev --workspace=backend
+```
+
+Frontend:
+
+```bash
+npx dotenv -e .env -- npm run dev --workspace=frontend
+```
+
+Local addresses:
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:3001
+
+## Environment Variables
+
+### Backend
+
+| Variable | Description |
+| --- | --- |
+| PORT | Server port, 3001 for local development. |
+| MONGO_URL | MongoDB connection string. |
+| JWT_SECRET | Private token-signing secret. |
+| JWT_EXPIRES_IN | Token expiration, default 1h. |
+| MAILGUN_API_KEY | Optional email service credential. |
+| MAILGUN_DOMAIN | Optional email service domain. |
+| GEOCODING_ENABLED | Enables geocoding for property creation and relevant updates. |
+| GEOCODING_ALLOW_EXACT_ADDRESS | Controls exact-address geocoding with a local provider. |
+| NOMINATIM_URL | Nominatim service URL. |
+| NOMINATIM_USER_AGENT | Application identification for geocoding requests. |
+
+Geocoding is disabled by default in the environment templates.
+Enable it explicitly when the geocoding service is configured
+and property publishing needs to be tested.
+
+Keep exact-address geocoding disabled for external providers.
+
+### Frontend
+
+| Variable | Description |
+| --- | --- |
+| REACT_APP_BACKEND_URL | Backend HTTP address. |
+| WS_URL | Socket.IO server address. |
+| REACT_APP_CLOUDINARY_CLOUD_NAME | Cloudinary cloud name. |
+| REACT_APP_CLOUDINARY_UPLOAD_PRESET | Cloudinary upload preset. |
+
+Frontend configuration is visible to the browser.
+Never expose MongoDB credentials, JWT secrets, Mailgun credentials
+or Cloudinary API secrets through frontend variables.
+
+Google Maps configuration is legacy and is removed by ALL-114.
+
+## Build and Tests
+
+Build the frontend:
+
+```bash
+npm run build --workspace=frontend
+```
+
+Run the geocoding regression tests:
+
+```bash
+node --test backend/tests/geocoding-checks.cjs
+```
+
+Run the concurrency regression test with local MongoDB running
+on port 27017:
+
+```bash
+node --test backend/tests/concurrency-checks.cjs
+```
+
+The concurrency test uses simulated geocoding and an isolated
+temporary database.
+
+## Database Model
+
+![Original Realista data model](https://github.com/nds-fsd/idealista/assets/146576217/57cea54e-6a4f-4edb-bc03-dfb33f0eb314)
+
+## Security
+
+- Never commit `.env` files or private credentials.
+- Use `.env.example` files to document configuration.
+- Store production secrets in the hosting provider's environment settings.
+- Revoke or rotate any previously exposed credentials.
+- Use a dedicated demo database containing fictional data.
+
+The revocation of previously exposed MongoDB and Google credentials
+must be confirmed with the respective account owner.
+
+## Project Credits
+
+Realista was originally developed as a final project at
+Nuclio Digital School.
+
+Original repository:
+[nds-fsd/idealista](https://github.com/nds-fsd/idealista).
+
+**Filip Galetic** is an original project contributor, the owner
+of this repository and the maintainer reviewing the demo improvements.
+
+Credits and acknowledgements:
+
+- [Xavi López (@xlopezmin)](https://github.com/xlopezmin)
+- [Filip Galetic (@fgaletic)](https://github.com/fgaletic)
+- [Harold Pozo (@haroldtpozo)](https://github.com/haroldtpozo)
+- [Carla León (@clmirabent)](https://github.com/clmirabent)
+- [@jmcano94](https://github.com/jmcano94)
+- [@angelbt91](https://github.com/angelbt91)
+
+## Deployment
+
+The public demo deployment and final smoke tests are tracked
+under ALL-117.
+
+The live URL and updated screenshots will be added once
+deployment has been verified.
