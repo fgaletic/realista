@@ -102,15 +102,13 @@ const RealEstateDetails = () => {
                             <h1>{data?.shortDescription}</h1>
                         </div>
                         <div style={{ margin: "10px 30px 10px 30px" }}>
-                            <p style={{ textAlign: "justify", lineHeight: "1.6", maxHeight: mostrarCompleto ? "none" : "95px", overflow: "hidden" }}>
-                                {descripcion.map((paragraph) => {
+                            <div style={{ textAlign: "justify", lineHeight: "1.6", maxHeight: mostrarCompleto ? "none" : "95px", overflow: "hidden" }}>
+                                {descripcion.map((paragraph, index) => {
                                     return (
-                                        <>
-                                            <p style={{ marginBottom: "10px", textAlign: "justify", lineHeight: "1.6", maxHeight: mostrarCompleto ? "none" : "95px", overflow: "hidden" }}>{paragraph}</p>
-                                        </>                                        
+                                        <p key={index} style={{ marginBottom: "10px", textAlign: "justify", lineHeight: "1.6", maxHeight: mostrarCompleto ? "none" : "95px", overflow: "hidden" }}>{paragraph}</p>
                                     )
                                 })}
-                            </p>
+                            </div>
 
                             {!mostrarCompleto && (
                                 <button className={styles.buttonread} onClick={toggleMostrarCompleto}>

@@ -10,12 +10,14 @@
 }
 
 .headernav {
-    display: flex; 
+    display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     margin: auto;
-    width: 1300px;
+    width: 100%;
+    max-width: 1300px;
 }
 
 .logocontent {
@@ -25,7 +27,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    width: 20%;
+    width: auto;
     text-decoration: none;
 }
 
@@ -126,11 +128,12 @@
     font-weight: 600;
 }
 
-.userlog{
-    display:flex;
-    width:300px;
+.userlog {
+    display: flex;
+    width: 300px;
     height: 68px;
     justify-content: center;
+    position: relative;
 }
 
 .userlog img{
@@ -138,7 +141,7 @@
 }
 
 .menuvertical{
-    display: flex;
+    display:flex;
     width: 50px;
     justify-content: center;
     border-radius: 9px;
@@ -148,7 +151,8 @@
 
 .dropdown{
     position: absolute;
-    top: 100px;
+    top: 100%;
+    right:0;
     background-color: rgb(255, 255, 255);
     border-radius: 15px;
     width: 200px;
@@ -211,4 +215,25 @@
 .loginsession{
     text-decoration: none;
     color: #000;
+}
+/*para moviles*/
+@media (max-width: 600px) {
+    .headernav {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .buttonad {
+        max-width: 100%;
+    }
+
+    .navlu {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .navli {
+        width: auto;
+        padding: 0 10px;
+    }
 }

@@ -130,7 +130,7 @@ const RealEstateForm = () => {
                 <select {...register("realEstateSubtype", { required: true })} className={styles.select}>
                   <option value="Piso">Piso</option>
                   <option value="Ático">Ático</option>
-                  <option value="Ático">Duplex</option>
+                  <option value="Dúplex">Dúplex</option>
                   <option value="Casa">Casa</option>
                 </select>
                 {errors.realEstateSubtype && <p className={styles.error}>Este campo es obligatorio</p>}
