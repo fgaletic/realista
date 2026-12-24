@@ -168,7 +168,8 @@ const create = async (req, res) => {
 
         const newRealEstate = new RealEstate({
             ...newRealEstateData,
-            ...locationData
+            ...locationData,
+            __v: 0
         });
 
         await newRealEstate.save();
@@ -214,6 +215,7 @@ const update = async (req, res) => {
         delete updateData.publicAddress;
         delete updateData.realLocationApproximate;
         delete updateData.publicLocationApproximate;
+        delete updateData.__v;
 
 
         const locationFields = [
@@ -282,17 +284,37 @@ const update = async (req, res) => {
         }
 
 
-        const response = await RealEstate.findByIdAndUpdate(
-            req.params.id,
-            updateData,
-            { new: true, upsert: false, runValidators: true }
+        const expectedVersion = existingRealEstate.__v ?? null;
+
+        const response = await RealEstate.findOneAndUpdate(
+            {
+                _id: existingRealEstate._id,
+                __v: expectedVersion
+            },
+            {
+                $set: {
+                    ...updateData,
+                    __v: (expectedVersion ?? 0) + 1
+                }
+            },
+            { returnDocument: "after", upsert: false, runValidators: true }
         );
 
         if (response) {
             return res.status(200).json(response);
         }
 
-        return res.status(404).send();
+        const stillExists = await RealEstate.exists({
+            _id: existingRealEstate._id
+        });
+
+        if (!stillExists) {
+            return res.status(404).send();
+        }
+
+        return res.status(409).json({
+            message: "Property was modified by another request. Reload and try again."
+        });
 
     } catch (error) {
         console.log("Error in realestate.js update():", error.message);
