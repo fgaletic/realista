@@ -1,6 +1,13 @@
 import api from "./apiWrapper";
+import { getUserToken } from "./localStorage";
 
+const getAuthConfig = () => {
+    const token = getUserToken();
 
+    return token
+        ? { headers: { Authorization: `Bearer ${token}` } }
+        : {};
+};
 
 export const GetRealEstate = (id) => {
     return api.get(`realestates/${id}`)
@@ -8,11 +15,10 @@ export const GetRealEstate = (id) => {
         .catch((e) => console.log(e));
 }
 
-const GetByUserId= (id)=>{
-    return api.get(`realestates/user/${id}`)
-    .then((res)=>res.data)
-    .catch((e)=>console.log(e))
-}
+const GetByUserId = (id) => {
+    return api.get(`realestates/user/${id}`, getAuthConfig())
+        .then(res => res.data);
+};
 
 const ListRealState = (query) => {
     let q = "?"
@@ -37,12 +43,16 @@ const ListRealState = (query) => {
 }
 
 export const CreateRealEstate = async (data) => {
-    const response = await api.post(`/realestates`, data);
+    const response = await api.post(
+        `/realestates`, data, getAuthConfig()
+    );
     return response.data;
 };
 
 export const UpdateRealEstate = async (id, data) => {
-    const response = await api.patch(`/realestates/${id}`, data);
+    const response = await api.patch(
+        `/realestates/${id}`, data, getAuthConfig()
+    );
     return response.data;
 };
 

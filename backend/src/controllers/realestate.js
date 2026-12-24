@@ -59,8 +59,15 @@ const getId = async (req, res) => {
 
 const getByUserId = async (req, res) => {
     try {
-        const userId = req.params.id;
-        const realestates = await RealEstate.find({ user: userId }).populate("user");
+        if (req.params.id !== req.authenticatedUserId) {
+            return res.status(403).json({
+                message: "Access denied"
+            });
+        }
+
+        const realestates = await RealEstate.find({
+            user: req.authenticatedUserId
+        });
         if (realestates) res.status(200).json(realestates)
         else res.status(404).send()
     } catch (error) {
@@ -149,6 +156,7 @@ const create = async (req, res) => {
 
         const newRealEstateData = {
             ...req.body,
+            user: req.authenticatedUserId,
             address,
             publicAddress
         };
@@ -194,6 +202,12 @@ const update = async (req, res) => {
             return res.status(404).send();
         }
 
+        if (String(existingRealEstate.user) !== req.authenticatedUserId) {
+            return res.status(403).json({
+                message: "Access denied"
+            });
+        }
+
         const updateData = { ...req.body };
 
         const hasInvalidFields = Object.keys(updateData).some(
@@ -216,6 +230,8 @@ const update = async (req, res) => {
         delete updateData.realLocationApproximate;
         delete updateData.publicLocationApproximate;
         delete updateData.__v;
+        delete updateData.user;
+        delete updateData._id;
 
 
         const locationFields = [
@@ -289,7 +305,8 @@ const update = async (req, res) => {
         const response = await RealEstate.findOneAndUpdate(
             {
                 _id: existingRealEstate._id,
-                __v: expectedVersion
+                __v: expectedVersion,
+                user: req.authenticatedUserId
             },
             {
                 $set: {
@@ -304,12 +321,18 @@ const update = async (req, res) => {
             return res.status(200).json(response);
         }
 
-        const stillExists = await RealEstate.exists({
-            _id: existingRealEstate._id
-        });
+        const stillExists = await RealEstate.findById(
+            existingRealEstate._id
+        ).select("user");
 
         if (!stillExists) {
             return res.status(404).send();
+        }
+
+        if (String(stillExists.user) !== req.authenticatedUserId) {
+            return res.status(403).json({
+                message: "Access denied"
+            });
         }
 
         return res.status(409).json({
@@ -324,13 +347,31 @@ const update = async (req, res) => {
 
 const remove = async (req, res) => {
     try {
-        const response = await RealEstate.findByIdAndDelete(req.params.id);
-        if (response) res.status(201).json(response)
-        else res.status(404).send()
+        const response = await RealEstate.findOneAndDelete({
+            _id: req.params.id,
+            user: req.authenticatedUserId
+        });
+
+        if (response) {
+            return res.status(201).json(response);
+        }
+
+        const stillExists = await RealEstate.exists({
+            _id: req.params.id
+        });
+
+        if (!stillExists) {
+            return res.status(404).send();
+        }
+
+        return res.status(403).json({
+            message: "Access denied"
+        });
+
     } catch (error) {
         console.log("Error in realestate.js remove():", error.message);
-        res.status(500).send(error.message);
+        return res.status(500).send(error.message);
     }
-}
+};
 
 module.exports = { getAll, getId, create, update, remove, getByUserId };

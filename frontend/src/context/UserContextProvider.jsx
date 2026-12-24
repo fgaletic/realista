@@ -18,7 +18,6 @@ function UserContextProvider({ children }) {
     const onRegister = async (data) => {
         try {
             const response = await RegisterUser(data);
-            console.log(response);
             setUserSession(response.data);
             setUser(response.data.user);
             setIsLoggedIn(true)

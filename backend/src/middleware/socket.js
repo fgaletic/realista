@@ -15,7 +15,6 @@ const socketMiddleware = async (socket, next) => {
 const isValid = async (token) => {
     if (token) {
         const info = jwt.verifyAccessToken(token);
-        console.log(info)
         return await User.findById(info?.id);
     }
     return null

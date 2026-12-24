@@ -6,18 +6,19 @@ let secretEnv = process.env.JWT_SECRET;
 let expiresIn = process.env.JWT_EXPIRES_IN || '1h';
 
 const createAccessToken = (payload) => {
-    console.log(secretEnv)
     return jwt.sign(
         payload,
         secretEnv,
-        { expiresIn },
+        { expiresIn, algorithm: "HS256" },
     );
 
 };
 
 const verifyAccessToken = (token) => {
     try {
-        return jwt.verify(token, secretEnv);
+        return jwt.verify(token, secretEnv, {
+            algorithms: ["HS256"]
+        });
     } catch {
         return null;
     }
