@@ -1,11 +1,9 @@
-import React, {useRef} from "react";
-import { useEffect } from "react"; // quitalo si no lo usas
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useQuery } from "react-query";
 
-import GoogleMapsReactWrapper from "../../../components/googleMaps/reactWrapper/GoogleMapsReactWrapper";
-import GoogleMaps from "../../../components/googleMaps/map/GoogleMaps";
-import GoogleMapsMarker from "../../../components/googleMaps/marker/GoogleMapsMarker";
+import LeafletMap from "../../../components/leafletMaps/LeafletMap";
+import LeafletMarker from "../../../components/leafletMaps/LeafletMarker";
 import realEstateApi from "../../../utils/apis/realEstateApi";
 
 import styles from "./RealEstateListMap.module.css";
@@ -19,7 +17,6 @@ function RealEstateListMap(){
   const operation = queryParams.get("operation");
   const localization = queryParams.get("location");
   const realEstateType = queryParams.get("realestatetype");
-  const markerRef = useRef(null);
 
   const { data, isLoading } = useQuery("realEstateList", () => realEstateApi.ListRealState({ operation, location: localization, realestatetype: realEstateType }))
   if (isLoading) return <div> Loading... </div>
@@ -53,11 +50,22 @@ function RealEstateListMap(){
           </div>
           <div className={styles.errormessage}>{mensajeerror}</div>
 
-          <GoogleMapsReactWrapper>
-              <GoogleMaps center={initMapPosition} zoom={initZoom} >
-                  {data.map(e => <GoogleMapsMarker key={e._id} position={e?.publicposition} realestate={e} markerRef={markerRef} /> )}
-              </GoogleMaps>
-          </GoogleMapsReactWrapper>
+          <LeafletMap
+              center={initMapPosition}
+              zoom={initZoom}
+              style={{
+                  margin: "auto",
+                  width: "100%",
+                  height: "90%"
+              }}
+          >
+              {data.map(e => (
+                  <LeafletMarker
+                      key={e._id}
+                      realestate={e}
+                  />
+              ))}
+          </LeafletMap>
       </div>
   )
 }

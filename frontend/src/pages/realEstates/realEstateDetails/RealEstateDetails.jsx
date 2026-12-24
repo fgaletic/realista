@@ -6,8 +6,7 @@ import UserContext from "../../../context/UserContext";
 
 import { GetRealEstate } from "../../../utils/apis/realEstateApi";
 import Carousel from "./RealEstateDetailsCarousel";
-import GoogleMapsReactWrapper from "../../../components/googleMaps/reactWrapper/GoogleMapsReactWrapper";
-import GoogleMapsIndividual from "../../../components/googleMaps/map/GoogleMapsIndividual";
+import LeafletMap from "../../../components/leafletMaps/LeafletMap";
 import CircularProgress from "@mui/material/CircularProgress";
 
 import styles from "./RealEstateDetails.module.css";
@@ -70,9 +69,7 @@ const RealEstateDetails = () => {
             </div>
         );
     
-    
-    const descripcion = data.description.split("\n");
-    // console.log("descripcion:", descripcion);
+    const descripcion = (data.description ?? "").split("\n");
 
     const handleUpdate = () => {
         navigate(`/realestates/update/${data._id}`);
@@ -97,7 +94,7 @@ const RealEstateDetails = () => {
                     <div style={{ height: "100%" }}>
                         <div className={styles.title}>
                             <p>
-                                {data?.roadName}, {data?.location}
+                                {data?.publicAddress || data?.location}
                             </p>
                             <h1>{data?.shortDescription}</h1>
                         </div>
@@ -159,16 +156,24 @@ const RealEstateDetails = () => {
                         <TextArea toUserId={data?.user}> </TextArea>
                     </div>
                     <div className={styles.rightColumn}>
-                        <GoogleMapsReactWrapper style={{ borderRadius: "20px" }}>
-                            <GoogleMapsIndividual
-                                center={{
-                                    lat: data?.publicMapLocation?.coordinates[0],
-                                    lng: data?.publicMapLocation?.coordinates[1],
-                                }}
-                                zoom={15}
-                                style={{ width: "300px", height: "300px" }}
-                            ></GoogleMapsIndividual>
-                        </GoogleMapsReactWrapper>
+                        <LeafletMap
+                            center={data.publicposition}
+                            zoom={15}
+                            style={{
+                                width: "300px",
+                                height: "300px",
+                                borderRadius: "20px"
+                            }}
+                        />
+
+                        {data.publicLocationApproximate === true && (
+
+                            <p style={{ fontSize: "12px", textAlign: "center", marginTop: "8px" }}>
+                                La ubicación mostrada en el mapa es aproximada.
+                            </p>
+
+                        )}
+
                     </div>
                 </div>
             </div>

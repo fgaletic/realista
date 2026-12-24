@@ -29,8 +29,11 @@ const realEstateSchema = new Schema({
     price: {type: Number, required: true},
     realtor: {type: String, required: false},
     images: {type: Array, required: false},
-    realposition: {type: Object, required: false},
-    publicposition: {type: Object, required: false},
+    realposition: { type: Object, required: false },
+    publicposition: { type: Object, required: false },
+    realLocationApproximate: { type: Boolean, required: false },
+    publicLocationApproximate: { type: Boolean, required: false },
+    user: { type: Schema.Types.ObjectId, ref: "user", required: true },
     user: {type: Schema.Types.ObjectId, ref:"user",required:true},
     mapLocation: {
         type: {

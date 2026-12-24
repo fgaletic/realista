@@ -1,5 +1,5 @@
 import api from "./apiWrapper";
-import axios from "axios";
+
 
 
 export const GetRealEstate = (id) => {
@@ -36,106 +36,15 @@ const ListRealState = (query) => {
         .catch(e => console.log(e));
 }
 
-const getCoordinates = async (address) => {
-    try {
-        const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
-            params: {
-                address: address,
-                key: process.env.GOOGLE_APIKEY
-            }
-        });
-
-        if (response.data.status === 'OK') {
-            const location = response.data.results[0].geometry.location;
-            return [location.lat, location.lng];
-        } else {
-            throw new Error('Unable to find coordinates for the provided address.');
-        }
-    } catch (error) {
-        console.log("Error in getCoordinates:", error.message);
-        throw error;
-    }
-}
-
-const getPublicCoordinates = async (publicAddress) => {
-    try {
-        const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json', {
-            params: {
-                address: publicAddress,
-                key: process.env.GOOGLE_APIKEY
-            }
-        });
-
-        if (response.status === 200) {
-            const location = response.data.results[0].geometry.location;
-            return [location.lat, location.lng];
-        } else {
-            throw new Error('Unable to find coordinates for the provided public address.');
-        }
-    } catch (error) {
-        console.log("Error in getPublicCoordinates:", error.message);
-        throw error;
-    }
-}
-
 export const CreateRealEstate = async (data) => {
-    try {
-        const coordinates = await getCoordinates(data.address);
-        const publicCoordinates = await getPublicCoordinates(data.publicAddress);
-
-        data.realposition = (coordinates.length > 0) ? {lat: coordinates[0], lng: coordinates[1] } : {}
-        data.publicposition = (publicCoordinates.length > 0) ? {lat: publicCoordinates[0], lng: publicCoordinates[1] } : {}
-
-        data.mapLocation = {
-            type: "Point",
-            coordinates: coordinates,
-        };
-
-        data.publicMapLocation = {
-            type: "Point",
-            coordinates: publicCoordinates,
-        };
-
-        const response = await api.post(`/realestates`, data);
-
-        if (response.status >= 200 && response.status < 300) {
-            return response.data;
-        } else {
-            throw new Error(`HTTP request failed with status code ${response.status}`);
-        }
-    } catch (error) {
-        throw error;
-    }
+    const response = await api.post(`/realestates`, data);
+    return response.data;
 };
 
 export const UpdateRealEstate = async (id, data) => {
-    try {
-        const coordinates = await getCoordinates(data.address);
-        const publicCoordinates = await getPublicCoordinates(data.publicAddress);
-
-        data.realposition = (coordinates.length > 0) ? {lat: coordinates[0], lng: coordinates[1] } : {}
-        data.publicposition = (publicCoordinates.length > 0) ? {lat: publicCoordinates[0], lng: publicCoordinates[1] } : {}
-
-        data.mapLocation = {
-        type: "Point",
-        coordinates: coordinates,
-        };
-
-        data.publicMapLocation = {
-        type: "Point",
-        coordinates: publicCoordinates,
-        };
-
-        const response = await api.patch(`/realestates/${id}`, data);
-
-        if (response.status >= 200 && response.status < 300) {
-            return response.data;
-        } else {
-            throw new Error(`HTTP request failed with status code ${response.status}`);
-        }
-    } catch (error) {
-        throw error;
-    }};
+    const response = await api.patch(`/realestates/${id}`, data);
+    return response.data;
+};
 
 const GetRealEstateBuyOperations = () => {
     try {
@@ -168,11 +77,9 @@ const GetRealEstateTypes = () => {
 }
 
 export default {
-    GetByUserId, 
+    GetByUserId,
     ListRealState,
-    GetRealEstateBuyOperations, 
-    GetRealEstateStates, 
-    GetRealEstateTypes,
-    getCoordinates,
-    getPublicCoordinates
+    GetRealEstateBuyOperations,
+    GetRealEstateStates,
+    GetRealEstateTypes
 };

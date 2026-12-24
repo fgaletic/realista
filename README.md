@@ -65,8 +65,9 @@ https://youtu.be/ZoCQC8MAHoA
 - React micro-animations library
 - React icons
 - Mui
-- @googlemaps/js-api-loader 
-- @googlemaps/react-wrapper"
+- Leaflet
+- React Leaflet
+- OpenStreetMap (map tiles)
 - Bcrypt
 
 **Servidor:** 
@@ -78,6 +79,7 @@ https://youtu.be/ZoCQC8MAHoA
 - Mailgun
 - Bcrypt
 - JsonWebToken
+- Nominatim (OpenStreetMap geocoding)
 
 
  # Diagrama de entidades
@@ -112,12 +114,28 @@ Desde carpeta idealista: cd backend
 3. Configura las siguientes variables en el fichero .env
 
 `MONGO_URL`
-`GOOGLE_APIKEY`
 `JWT_SECRET`
 `JWT_EXPIRES_IN`
 `REACT_APP_BACKEND_URL`
 `MAILGUN_API_KEY`
 `MAILGUN_DOMAIN`
+
+#### Configuración de la geocodificación (backend)
+
+- `GEOCODING_ENABLED`: activa la geocodificación cuando su valor es `true`.
+- `NOMINATIM_URL`: URL del proveedor de geocodificación. Por defecto, `https://nominatim.openstreetmap.org`.
+- `NOMINATIM_USER_AGENT`: identificador de la aplicación en las peticiones al proveedor.
+- `GEOCODING_ALLOW_EXACT_ADDRESS`: permite consultar direcciones exactas únicamente con un proveedor local y cuando su valor es `true`. Por defecto, está desactivado.
+
+El servicio incorpora una caché de 24 horas y una cola de peticiones que limita las consultas a una por segundo por instancia del backend.
+
+Cuando no se encuentra una dirección, se utilizan las coordenadas del centro de la ciudad como alternativa.
+
+Los mapas públicos muestran una ubicación aproximada del inmueble.
+
+Antes de utilizar un proveedor externo, deben revisarse sus condiciones de uso y garantizar que no se transmitan datos personales o confidenciales.
+
+Política de uso de Nominatim: https://operations.osmfoundation.org/policies/nominatim/
 
 
 4. En la terminal inicia el proyecto de la siquiente manera:

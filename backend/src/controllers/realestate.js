@@ -1,5 +1,7 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const RealEstate = require('../mongo/schemas/realestate');
+const { geocodeRealEstate, buildAddresses } = require('../service/geocoding-service');
 
 
 const formatQuery = (queryParams) => {
@@ -67,33 +69,258 @@ const getByUserId = async (req, res) => {
 
 };
 
+
+const validatePropertyData = (data) => {
+    const requiredTextFields = [
+        "realEstateType",
+        "realEstateSubtype",
+        "operation",
+        "shortDescription",
+        "location"
+    ];
+
+    for (const field of requiredTextFields) {
+        if (typeof data[field] !== "string" ||
+            data[field].trim() === "") {
+            return `${field} is required`;
+        }
+    }
+
+    const requiredNumberFields = [
+        "metersBuilt",
+        "price"
+    ];
+
+    for (const field of requiredNumberFields) {
+        const value = data[field];
+
+        if (
+            (typeof value !== "number" &&
+                typeof value !== "string") ||
+            String(value).trim() === "" ||
+            !Number.isFinite(Number(value)) ||
+            Number(value) <= 0
+        ) {
+            return `${field} must be a positive number`;
+        }
+    }
+
+    const optionalAddressFields = [
+        "roadName",
+        "roadNumber",
+        "block",
+        "portal",
+        "floor",
+        "door",
+        "urbanization",
+        "district"
+    ];
+
+    for (const field of optionalAddressFields) {
+        const value = data[field];
+
+        if (
+            value !== undefined &&
+            value !== null &&
+            typeof value !== "string"
+        ) {
+            return `${field} must be a string`;
+        }
+    }
+
+    if (!mongoose.isObjectIdOrHexString(data.user)) {
+        return "A valid user ID is required";
+    }
+
+    return null;
+};
+
+
 const create = async (req, res) => {
     try {
-        const newRealEstateData = req.body;
+        if (process.env.GEOCODING_ENABLED !== "true") {
+            return res.status(503).json({
+                message: "Geocoding service is disabled"
+            });
+        }
+
+
+        const { address, publicAddress } = buildAddresses(req.body);
+
+        const newRealEstateData = {
+            ...req.body,
+            address,
+            publicAddress
+        };
+
+
+        const validationError = validatePropertyData(newRealEstateData);
+
+        if (validationError) {
+            return res.status(400).json({
+                message: validationError
+            });
+        }
+
+        const locationData = await geocodeRealEstate(
+            newRealEstateData
+        );
 
         const newRealEstate = new RealEstate({
             ...newRealEstateData,
+            ...locationData,
+            __v: 0
         });
 
-        await newRealEstate.save()
-        return res.status(201).json("RealEstate successfully created")
+        await newRealEstate.save();
+
+        return res.status(201).json(
+            "RealEstate successfully created"
+        );
 
     } catch (error) {
         console.log("Error in realestate.js create():", error.message);
         res.status(500).send(error.message);
     }
-}
+};
 
 const update = async (req, res) => {
     try {
-        const response = await RealEstate.findByIdAndUpdate(req.params.id, req.body, { new: true, upsert: false });
-        if (response) res.status(200).json(response)
-        else res.status(404).send()
+        const existingRealEstate = await RealEstate.findById(
+            req.params.id
+        );
+
+        if (!existingRealEstate) {
+            return res.status(404).send();
+        }
+
+        const updateData = { ...req.body };
+
+        const hasInvalidFields = Object.keys(updateData).some(
+            field => field.startsWith("$") || field.includes(".")
+        );
+
+        if (hasInvalidFields) {
+            return res.status(400).json({
+                message: "Invalid update fields"
+            });
+        }
+
+
+        delete updateData.realposition;
+        delete updateData.publicposition;
+        delete updateData.mapLocation;
+        delete updateData.publicMapLocation;
+        delete updateData.address;
+        delete updateData.publicAddress;
+        delete updateData.realLocationApproximate;
+        delete updateData.publicLocationApproximate;
+        delete updateData.__v;
+
+
+        const locationFields = [
+            "location",
+            "roadName",
+            "roadNumber",
+            "urbanization",
+            "district"
+        ];
+
+        const privateAddressFields = [
+            "block",
+            "portal",
+            "floor",
+            "door"
+        ];
+
+        const locationChanged = locationFields.some(field =>
+            Object.prototype.hasOwnProperty.call(updateData, field) &&
+            updateData[field] !== existingRealEstate[field]
+        );
+
+        const privateAddressChanged = privateAddressFields.some(field =>
+            Object.prototype.hasOwnProperty.call(updateData, field) &&
+            updateData[field] !== existingRealEstate[field]
+        );
+
+        const addressChanged = locationChanged || privateAddressChanged;
+
+
+
+        const mergedData = {
+            ...existingRealEstate.toObject(),
+            ...updateData
+        };
+
+
+        const validationError = validatePropertyData(mergedData);
+
+        if (validationError) {
+            return res.status(400).json({
+                message: validationError
+            });
+        }
+
+
+        if (addressChanged) {
+            const { address, publicAddress } = buildAddresses(mergedData);
+
+            Object.assign(updateData, {
+                address,
+                publicAddress
+            });
+        }
+
+        if (locationChanged) {
+            if (process.env.GEOCODING_ENABLED !== "true") {
+                return res.status(503).json({
+                    message: "Geocoding service is disabled"
+                });
+            }
+
+            const locationData = await geocodeRealEstate(mergedData);
+
+            Object.assign(updateData, locationData);
+        }
+
+
+        const expectedVersion = existingRealEstate.__v ?? null;
+
+        const response = await RealEstate.findOneAndUpdate(
+            {
+                _id: existingRealEstate._id,
+                __v: expectedVersion
+            },
+            {
+                $set: {
+                    ...updateData,
+                    __v: (expectedVersion ?? 0) + 1
+                }
+            },
+            { returnDocument: "after", upsert: false, runValidators: true }
+        );
+
+        if (response) {
+            return res.status(200).json(response);
+        }
+
+        const stillExists = await RealEstate.exists({
+            _id: existingRealEstate._id
+        });
+
+        if (!stillExists) {
+            return res.status(404).send();
+        }
+
+        return res.status(409).json({
+            message: "Property was modified by another request. Reload and try again."
+        });
+
     } catch (error) {
         console.log("Error in realestate.js update():", error.message);
         res.status(500).send(error.message);
     }
-}
+};
 
 const remove = async (req, res) => {
     try {
