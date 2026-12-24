@@ -6,6 +6,9 @@ const mongoose = require("mongoose");
 const geocoding = require("../src/service/geocoding-service");
 const RealEstate = require("../src/mongo/schemas/realestate");
 
+const authenticatedUserId =
+    new mongoose.Types.ObjectId().toString();
+
 process.env.GEOCODING_ENABLED = "true";
 
 let notifyFirstRequest;
@@ -66,7 +69,7 @@ const updateProperty = async (id, body) => {
     const res = createResponse();
 
     await update(
-        { params: { id }, body },
+        { params: { id }, body, authenticatedUserId },
         res
     );
 
@@ -88,6 +91,7 @@ test("Reject concurrent stale property updates", { timeout: 20000 }, async () =>
         const createRes = createResponse();
 
         await create({
+            authenticatedUserId,
             body: {
                 realEstateType: "Vivienda",
                 realEstateSubtype: "Piso",
