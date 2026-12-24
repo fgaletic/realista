@@ -56,7 +56,7 @@ function RealEstatePrices(props) {
                 </select>
                 <select className={styles.select} value={priceMax} onChange={handlerPriceMaxOnChange}>
                     {princes.map((price) => {
-                        return <option key={"pmin"+price.value} value={price.value}>{price.description}</option>
+                        return <option key={"pmax"+price.value} value={price.value}>{price.description}</option>
                     })}
                 </select>
             </div>   
